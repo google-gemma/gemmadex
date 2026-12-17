@@ -1,0 +1,278 @@
+{
+ "_about": "Short, project-authored distribution notes used as offline test fixtures for the geo prior (tests/test_geo_prior.py). Written for this repository (Apache-2.0); not copied from Wikipedia. Not a reference source.",
+ "entries": [
+  {
+   "term": "acer pseudoplatanus",
+   "title": "Sycamore maple",
+   "extract": "Sycamore maple: A large deciduous maple native to Central Europe and Western Asia; planted and naturalized elsewhere.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "acer saccharum",
+   "title": "Sugar maple",
+   "extract": "Sugar maple: A deciduous maple of eastern North America, from southeastern Canada through the eastern United States.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "anaxyrus americanus",
+   "title": "American toad",
+   "extract": "American toad: A common toad of eastern Canada and the eastern United States in North America.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "apis mellifera",
+   "title": "Western honey bee",
+   "extract": "Western honey bee: A social bee kept by beekeepers on all continents except Antarctica; its distribution is now almost worldwide.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "bubo bubo",
+   "title": "Eurasian eagle-owl",
+   "extract": "Eurasian eagle-owl: A very large owl that lives across much of Europe and Asia (Eurasia).",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "bubo virginianus",
+   "title": "Great horned owl",
+   "extract": "Great horned owl: A large owl native to the Americas, from Alaska and Canada through the United States and Mexico to South America.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "bufo bufo",
+   "title": "Common toad",
+   "extract": "Common toad: A toad found throughout most of Europe, western North Asia and a small part of Northwest Africa.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "cardinalis cardinalis",
+   "title": "Northern cardinal",
+   "extract": "Northern cardinal: A songbird of southeastern Canada, the eastern United States and Mexico south to Guatemala; introduced to Bermuda and Hawaii.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "castor canadensis",
+   "title": "North American beaver",
+   "extract": "North American beaver: A beaver native to North America (Canada, the United States and northern Mexico); introduced to Patagonia in South America and to parts of Europe.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "castor fiber",
+   "title": "Eurasian beaver",
+   "extract": "Eurasian beaver: A beaver widespread across Eurasia, from Western Europe and Scandinavia through Russia to China and Mongolia.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "danaus chrysippus",
+   "title": "Plain tiger",
+   "extract": "Plain tiger: A milkweed butterfly widespread in Africa, Asia and Australia.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "danaus plexippus",
+   "title": "Monarch butterfly",
+   "extract": "Monarch butterfly: A milkweed butterfly of North America, famous for its long migration to Mexico; also established in Australia and New Zealand.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "duttaphrynus melanostictus",
+   "title": "Asian common toad",
+   "extract": "Asian common toad: A toad native to South and Southeast Asia, from Pakistan and India to southern China and Indonesia.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "eopsaltria australis",
+   "title": "Eastern yellow robin",
+   "extract": "Eastern yellow robin: A small songbird endemic to eastern Australia.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "erithacus rubecula",
+   "title": "European robin",
+   "extract": "European robin: A small songbird native to Europe, western Asia and North Africa.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "gymnorhina tibicen",
+   "title": "Australian magpie",
+   "extract": "Australian magpie: A black-and-white songbird native to Australia and southern New Guinea; introduced to New Zealand.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "haliaeetus leucocephalus",
+   "title": "Bald eagle",
+   "extract": "Bald eagle: A sea eagle of North America, found across Canada, Alaska, the contiguous United States and northern Mexico.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "haliaeetus leucogaster",
+   "title": "White-bellied sea eagle",
+   "extract": "White-bellied sea eagle: A sea eagle of coastal South and Southeast Asia, New Guinea and Australia.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "meles meles",
+   "title": "European badger",
+   "extract": "European badger: A badger native to Europe, West Asia and parts of Central Asia.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "mellivora capensis",
+   "title": "Honey badger",
+   "extract": "Honey badger: A mustelid widespread in Africa, Southwest Asia and the Indian subcontinent.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "natrix natrix",
+   "title": "Grass snake",
+   "extract": "Grass snake: A non-venomous snake found across mainland Europe and western Asia, from Scandinavia to Northwest Africa.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "oryctolagus cuniculus",
+   "title": "European rabbit",
+   "extract": "European rabbit: A rabbit native to the Iberian Peninsula and southwestern France in Europe; introduced to Australia, New Zealand and South America.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "paroaria coronata",
+   "title": "Red-crested cardinal",
+   "extract": "Red-crested cardinal: A tanager native to South America (Argentina, Brazil, Uruguay, Paraguay and Bolivia); introduced to Hawaii.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "pica hudsonia",
+   "title": "Black-billed magpie",
+   "extract": "Black-billed magpie: A magpie of western North America, from Alaska and western Canada to the western United States.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "pica pica",
+   "title": "Eurasian magpie",
+   "extract": "Eurasian magpie: A magpie resident throughout Europe and much of Asia (Eurasia), and in Northwest Africa.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "quercus alba",
+   "title": "White oak",
+   "extract": "White oak: A long-lived deciduous oak native to eastern and central North America, from Minnesota, Ontario and Quebec south to northern Florida and eastern Texas.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "quercus robur",
+   "title": "English oak",
+   "extract": "English oak: A large deciduous oak native to Europe and western Asia, widely cultivated in other temperate regions.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "sciurotamias davidianus",
+   "title": "Pere David's rock squirrel",
+   "extract": "Pere David's rock squirrel: A rock squirrel endemic to China, in mountainous northern and central China.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "sciurus carolinensis",
+   "title": "Eastern gray squirrel",
+   "extract": "Eastern gray squirrel: A tree squirrel native to eastern North America. It has been introduced in several places around the world and is considered invasive in Europe.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "sylvilagus floridanus",
+   "title": "Eastern cottontail",
+   "extract": "Eastern cottontail: A rabbit widespread in North America, from southern Canada through the United States and Mexico to Central America and northern South America.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "taraxacum officinale",
+   "title": "Common dandelion",
+   "extract": "Common dandelion: A perennial flowering plant native to Eurasia and now found on all continents except Antarctica; a cosmopolitan weed.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "taxidea taxus",
+   "title": "American badger",
+   "extract": "American badger: A badger of North America: the western, central and northeastern United States, northern Mexico and south-central Canada.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "thamnophis sirtalis",
+   "title": "Common garter snake",
+   "extract": "Common garter snake: A snake indigenous to North America and found widely across the continent, from Canada to the United States and Mexico.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "turdus migratorius",
+   "title": "American robin",
+   "extract": "American robin: A migratory thrush widely distributed throughout North America, wintering from southern Canada to central Mexico.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "urtica dioica",
+   "title": "Stinging nettle",
+   "extract": "Stinging nettle: A perennial herb originally native to Europe, temperate Asia and western North Africa, now found worldwide.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "vespa crabro",
+   "title": "European hornet",
+   "extract": "European hornet: The largest social wasp native to Europe; introduced to North America (the United States and Canada) in the 1800s.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "vespula squamosa",
+   "title": "Southern yellowjacket",
+   "extract": "Southern yellowjacket: A social wasp of eastern North America, ranging south to Central America.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "vulpes chama",
+   "title": "Cape fox",
+   "extract": "Cape fox: A small fox native to southern Africa.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  },
+  {
+   "term": "vulpes vulpes",
+   "title": "Red fox",
+   "extract": "Red fox: The most widely distributed wild carnivore, present across the Northern Hemisphere in North America, Europe and Asia and parts of North Africa; introduced to Australia.",
+   "description": "Project-authored distribution note (test fixture)",
+   "url": ""
+  }
+ ]
+}

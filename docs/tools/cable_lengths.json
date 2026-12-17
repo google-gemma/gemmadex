@@ -1,0 +1,637 @@
+{
+ "_about": "Cable and ribbon lengths exported by the CAD routing engine (hardware/cad/cable_routing.py). Read by docs/tools/cable_data.py so the step sheets and diagrams quote the CAD numbers.",
+ "ribbons": {
+  "DSI": {
+   "label": "Ribbon 1 \u2014 Waveshare 3.5\" DSI (main display, -X side 15-pin) -> Pi 5 CAM/DISP 1 (22-pin, West FPC nearer micro-HDMI; DSI1 = overlay default, no dsi0 suffix)",
+   "part": "Raspberry Pi 5 Display Cable 'Standard-Mini' 22-pin 0.5 mm -> 15-pin 1.0 mm, 300 mm (DISPLAY-marked)",
+   "stock_mm": 300.0,
+   "lid_fixed_mm": 135.7,
+   "base_fixed_mm": 140.7,
+   "service_loop_mm_by_pose": {
+    "0deg": 10.2,
+    "60deg": 12.0,
+    "115deg": 11.7,
+    "150deg": 10.5,
+    "172deg": 9.4
+   },
+   "service_loop_min_r_mm_by_pose": {
+    "0deg": 5.6,
+    "60deg": 16.45,
+    "115deg": 18.21,
+    "150deg": 8.31,
+    "172deg": 5.55
+   },
+   "routed_worst_case_mm": 288.4,
+   "routed_worst_case_in": 11.35,
+   "slack_mm": 11.6,
+   "loop_breathing_mm": 2.6,
+   "pleat_legs": 1,
+   "pleat_leg_mm": 5.0,
+   "modelled_worst_case_centerline_mm": 300.0,
+   "min_static_bend_r_mm": 1.0,
+   "min_hinge_loop_bend_r_mm": 5.55,
+   "min_hinge_loop_clearance_mm": 1.17,
+   "folds_45deg": 6,
+   "events": [
+    [
+     "DSI start: 4 mm inside Waveshare 15-pin ZIF (-X / West edge)",
+     [
+      -34.5,
+      -25.77,
+      63.15
+     ]
+    ],
+    [
+     "DSI exits Waveshare -X side ZIF (X = -38.5, Y = -25.8, Z = 63.15)",
+     [
+      -38.5,
+      -25.77,
+      63.15
+     ]
+    ],
+    [
+     "Hairpin complete: ribbon runs +X over the ZIF (Z = 48.65)",
+     [
+      -39.1,
+      -25.77,
+      65.15
+     ]
+    ],
+    [
+     "DSI 45-deg fold #1 (south) on Waveshare back plate",
+     [
+      -22.8,
+      -25.77,
+      65.15
+     ]
+    ],
+    [
+     "DSI 45-deg fold #2 (east)",
+     [
+      -22.8,
+      -12.5,
+      65.15
+     ]
+    ],
+    [
+     "DSI 45-deg fold #3 into LEFT hinge lane",
+     [
+      -9.2,
+      -12.5,
+      65.15
+     ]
+    ],
+    [
+     "DSI flat S-pleat slack bay behind Sharp (in-lane)",
+     [
+      -9.2,
+      50.0,
+      59.35
+     ]
+    ],
+    [
+     "DSI lid anchor A_L (service loop starts)",
+     [
+      -9.2,
+      67.5,
+      53.55
+     ]
+    ],
+    [
+     "DSI base anchor A_B (55-deg down-forward exit under barrel)",
+     [
+      -9.2,
+      68.6,
+      44.5
+     ]
+    ],
+    [
+     "DSI base 45-deg fold (east, over the GPIO header)",
+     [
+      -9.2,
+      54.5,
+      37.95
+     ]
+    ],
+    [
+     "DSI base 45-deg fold (south, over USB 2 / USB 3 / RJ45 tops)",
+     [
+      20.9,
+      54.5,
+      37.95
+     ]
+    ],
+    [
+     "DSI base 45-deg fold (west, in the CAM/DISP 1 Y band)",
+     [
+      20.9,
+      12.39,
+      37.95
+     ]
+    ],
+    [
+     "DSI drops through the PoE / RJ45 slot (X = 16.15)",
+     [
+      16.15,
+      12.39,
+      34.95
+     ]
+    ],
+    [
+     "DSI enters Pi 5 CAM/DISP 1 ZIF (X = 0.27, Y = 12.39, Z = 9.80)",
+     [
+      0.11,
+      12.39,
+      9.8
+     ]
+    ]
+   ]
+  },
+  "CSI": {
+   "label": "Ribbon 2 \u2014 Pi Camera Module 3 (15-pin, South exit) -> Pi 5 CAM/DISP 0 (22-pin, East FPC nearer Ethernet)",
+   "part": "Raspberry Pi 5 Camera Cable 'Standard-Mini' 22-pin 0.5 mm -> 15-pin 1.0 mm, 300 mm",
+   "stock_mm": 300.0,
+   "lid_fixed_mm": 123.4,
+   "base_fixed_mm": 127.7,
+   "service_loop_mm_by_pose": {
+    "0deg": 10.2,
+    "60deg": 12.0,
+    "115deg": 11.7,
+    "150deg": 10.5,
+    "172deg": 9.4
+   },
+   "service_loop_min_r_mm_by_pose": {
+    "0deg": 5.6,
+    "60deg": 16.45,
+    "115deg": 18.21,
+    "150deg": 8.31,
+    "172deg": 5.55
+   },
+   "routed_worst_case_mm": 263.2,
+   "routed_worst_case_in": 10.36,
+   "slack_mm": 36.8,
+   "loop_breathing_mm": 2.6,
+   "pleat_legs": 3,
+   "pleat_leg_mm": 8.5,
+   "modelled_worst_case_centerline_mm": 300.0,
+   "min_static_bend_r_mm": 1.6,
+   "min_hinge_loop_bend_r_mm": 5.55,
+   "min_hinge_loop_clearance_mm": 1.17,
+   "folds_45deg": 5,
+   "events": [
+    [
+     "CSI start: 4 mm inside Camera Module 3 ZIF (South edge)",
+     [
+      0.0,
+      -44.5,
+      64.8
+     ]
+    ],
+    [
+     "CSI exits Camera 3 ZIF (X = 0, Y = -40.5, Z = 48.3)",
+     [
+      0.0,
+      -40.5,
+      64.8
+     ]
+    ],
+    [
+     "CSI 45-deg fold #1 (lane jog) on Waveshare back plate",
+     [
+      0.0,
+      -30.5,
+      64.8
+     ]
+    ],
+    [
+     "CSI 45-deg fold #2 into RIGHT hinge lane",
+     [
+      7.2,
+      -30.5,
+      64.8
+     ]
+    ],
+    [
+     "CSI flat S-pleat slack bay behind Sharp",
+     [
+      7.2,
+      54.5,
+      59.35
+     ]
+    ],
+    [
+     "CSI lid anchor A_L (service loop starts)",
+     [
+      7.2,
+      67.5,
+      53.55
+     ]
+    ],
+    [
+     "CSI base anchor A_B (55-deg down-forward exit under barrel)",
+     [
+      7.2,
+      68.6,
+      44.5
+     ]
+    ],
+    [
+     "CSI base 45-deg fold (east, over the GPIO header)",
+     [
+      7.2,
+      54.5,
+      36.68
+     ]
+    ],
+    [
+     "CSI base 45-deg fold (south, over USB 2 / USB 3 / RJ45 tops)",
+     [
+      26.0,
+      54.5,
+      36.68
+     ]
+    ],
+    [
+     "CSI base 45-deg fold (west, in the CAM/DISP 0 Y band)",
+     [
+      26.0,
+      12.39,
+      36.68
+     ]
+    ],
+    [
+     "CSI drops through the PoE / RJ45 slot (X = 17.15)",
+     [
+      17.15,
+      12.39,
+      34.68
+     ]
+    ],
+    [
+     "CSI enters Pi 5 CAM/DISP 0 ZIF (X = 6.47, Y = 12.39, Z = 9.80)",
+     [
+      6.31,
+      12.39,
+      9.8
+     ]
+    ]
+   ]
+  },
+  "FFC": {
+   "label": "Ribbon 3 \u2014 Lid MTCELL 12-pin converter <-> Base MTCELL 12-pin converter (Sharp + INMP441 signals)",
+   "part": "uxcell 12-pin 0.5 mm pitch B-type (reverse) FFC, 250 mm x 6.5 mm",
+   "stock_mm": 250.0,
+   "lid_fixed_mm": 51.9,
+   "base_fixed_mm": 47.6,
+   "service_loop_mm_by_pose": {
+    "0deg": 9.2,
+    "60deg": 11.5,
+    "115deg": 11.6,
+    "150deg": 10.8,
+    "172deg": 9.9
+   },
+   "service_loop_min_r_mm_by_pose": {
+    "0deg": 4.55,
+    "60deg": 14.27,
+    "115deg": 17.75,
+    "150deg": 8.74,
+    "172deg": 6.02
+   },
+   "routed_worst_case_mm": 111.1,
+   "routed_worst_case_in": 4.37,
+   "slack_mm": 138.9,
+   "loop_breathing_mm": 2.5,
+   "pleat_legs": 5,
+   "pleat_leg_mm": 22.9,
+   "modelled_worst_case_centerline_mm": 250.0,
+   "min_static_bend_r_mm": 1.05,
+   "min_hinge_loop_bend_r_mm": 4.55,
+   "min_hinge_loop_clearance_mm": 0.65,
+   "folds_45deg": 4,
+   "events": [
+    [
+     "FFC start: 4 mm inside Lid MTCELL 12-pin ZIF",
+     [
+      32.5,
+      41.0,
+      60.41
+     ]
+    ],
+    [
+     "FFC exits Lid MTCELL ZIF (South, Y = 45.0, Z = 43.91)",
+     [
+      32.5,
+      45.0,
+      60.41
+     ]
+    ],
+    [
+     "FFC flat triple S-pleat slack bay under Lid converter",
+     [
+      32.5,
+      49.0,
+      57.7
+     ]
+    ],
+    [
+     "FFC 45-deg fold #1 (west)",
+     [
+      32.5,
+      54.0,
+      59.14
+     ]
+    ],
+    [
+     "FFC 45-deg fold #2 into inner CSI lane",
+     [
+      11.65,
+      54.0,
+      59.14
+     ]
+    ],
+    [
+     "FFC lid anchor A_L (service loop starts)",
+     [
+      11.65,
+      67.5,
+      53.0
+     ]
+    ],
+    [
+     "FFC base anchor A_B (0.55 mm inside the CSI loop)",
+     [
+      11.65,
+      68.15,
+      44.82
+     ]
+    ],
+    [
+     "FFC base 45-deg fold #3 (east, sandwiched CSI < FFC < DSI)",
+     [
+      11.65,
+      59.1,
+      37.23
+     ]
+    ],
+    [
+     "FFC base 45-deg fold #4 (north, under Base MTCELL)",
+     [
+      29.2,
+      59.1,
+      37.23
+     ]
+    ],
+    [
+     "FFC J-hook (180-deg R1.36 up-and-back) into Base ZIF",
+     [
+      29.2,
+      63.0,
+      40.76
+     ]
+    ],
+    [
+     "FFC enters Base MTCELL 12-pin ZIF (X = 29.2, Y = 59.8, Z = 24.26)",
+     [
+      29.2,
+      59.8,
+      40.76
+     ]
+    ]
+   ]
+  }
+ },
+ "wires": {
+  "MIC": {
+   "label": "Single INMP441 mic (X +34.5, Y -53.6) -> Lid MTCELL converter (East lid C-clip channel)",
+   "conductors": 6,
+   "routed_mm_each": {
+    "6-wire bundle (VDD, GND, SCK, WS, SD, L/R)": 89.6
+   },
+   "routed_max_mm": 89.6,
+   "cut_length_mm": 105.0,
+   "cut_length_in": 4.13
+  },
+  "SHARP": {
+   "label": "Sharp 2.7\" memory display header (south edge) -> Lid MTCELL converter (under converter)",
+   "conductors": 5,
+   "routed_mm_each": {
+    "5-wire bundle (VIN, GND, CLK, DI, CS)": 60.0
+   },
+   "routed_max_mm": 60.0,
+   "cut_length_mm": 80.0,
+   "cut_length_in": 3.15
+  },
+  "BASE_GPIO": {
+   "label": "Base MTCELL converter -> Pi 5 40-pin GPIO (east drop, under the ribbon layer)",
+   "conductors": 8,
+   "routed_mm_each": {
+    "3V3 (pin 1)": 88.1,
+    "I2S BCLK GPIO18 (pin 12)": 77.1,
+    "Sharp CS GPIO22 (pin 15)": 68.6,
+    "I2S DIN GPIO20 (pin 38)": 94.0,
+    "I2S LRCLK GPIO19 (pin 35)": 87.9,
+    "GND (pin 34)": 87.0,
+    "SPI0 SCLK (pin 23)": 71.2,
+    "SPI0 MOSI (pin 19)": 66.2
+   },
+   "routed_max_mm": 94.0,
+   "cut_length_mm": 170.0,
+   "cut_length_in": 6.69
+  },
+  "BASE_Batt_To_ChgJST": {
+   "label": "#5035 pack lead (W end, S corner, factory JST) -> #4755 BATT JST",
+   "group": "power: battery -> charger",
+   "conductors": 1,
+   "wire_od_mm": 1.44,
+   "deck_to_tub": true,
+   "routed_mm_each": {
+    "HW_Wire_Batt_To_ChgJST": 54.6
+   },
+   "routed_max_mm": 54.6,
+   "cut_length_mm": 130.0,
+   "cut_length_in": 5.12
+  },
+  "BASE_ChgBAT_To_PololuVIN": {
+   "label": "#4755 BAT pad -> South lane -> round the FR pillar -> Pololu VIN",
+   "group": "power: charger -> Pololu",
+   "conductors": 1,
+   "wire_od_mm": 1.5,
+   "deck_to_tub": true,
+   "routed_mm_each": {
+    "HW_Wire_ChgBAT_To_PololuVIN": 82.6
+   },
+   "routed_max_mm": 82.6,
+   "cut_length_mm": 160.0,
+   "cut_length_in": 6.3
+  },
+  "BASE_ChgGND_To_WAGOGnd": {
+   "label": "#4755 GND pad -> power GND WAGO (lever 1)",
+   "group": "power: charger -> WAGO",
+   "conductors": 1,
+   "wire_od_mm": 1.4,
+   "deck_to_tub": true,
+   "routed_mm_each": {
+    "HW_Wire_ChgGND_To_WAGOGnd": 29.5
+   },
+   "routed_max_mm": 29.5,
+   "cut_length_mm": 105.0,
+   "cut_length_in": 4.13
+  },
+  "BASE_PololuVOUT_To_WAGO5V": {
+   "label": "Pololu VOUT -> over the battery -> +5V WAGO (lever 1)",
+   "group": "power: Pololu -> WAGO",
+   "conductors": 1,
+   "wire_od_mm": 1.5,
+   "deck_to_tub": false,
+   "routed_mm_each": {
+    "HW_Wire_PololuVOUT_To_WAGO5V": 71.2
+   },
+   "routed_max_mm": 71.2,
+   "cut_length_mm": 90.0,
+   "cut_length_in": 3.54
+  },
+  "BASE_PololuGND_To_WAGOGnd": {
+   "label": "Pololu GND (output end) -> East of the battery -> power GND WAGO (lever 2)",
+   "group": "power: Pololu -> WAGO",
+   "conductors": 1,
+   "wire_od_mm": 1.5,
+   "deck_to_tub": false,
+   "routed_mm_each": {
+    "HW_Wire_PololuGND_To_WAGOGnd": 95.0
+   },
+   "routed_max_mm": 95.0,
+   "cut_length_mm": 110.0,
+   "cut_length_in": 4.33
+  },
+  "BASE_WAGO5V_To_Pi5_Pin2": {
+   "label": "+5V WAGO (lever 2) -> over the battery and the Pi -> Pi 5 pin 2 (and pin 4)",
+   "group": "power: WAGO -> Pi",
+   "conductors": 1,
+   "wire_od_mm": 1.44,
+   "deck_to_tub": false,
+   "routed_mm_each": {
+    "HW_Wire_WAGO5V_To_Pi5_Pin2": 185.6
+   },
+   "routed_max_mm": 185.6,
+   "cut_length_mm": 205.0,
+   "cut_length_in": 8.07
+  },
+  "BASE_WAGOGnd_To_Pi5_Pin6": {
+   "label": "power GND WAGO (lever 3) -> over the battery and the Pi -> Pi 5 pin 6 (and pin 9)",
+   "group": "power: WAGO -> Pi",
+   "conductors": 1,
+   "wire_od_mm": 1.44,
+   "deck_to_tub": false,
+   "routed_mm_each": {
+    "HW_Wire_WAGOGnd_To_Pi5_Pin6": 158.6
+   },
+   "routed_max_mm": 158.6,
+   "cut_length_mm": 175.0,
+   "cut_length_in": 6.89
+  },
+  "BASE_Switch805_To_PololuEN": {
+   "label": "SS12D00 common pin -> floor channel under the battery -> Pololu EN",
+   "group": "power: switch -> EN",
+   "conductors": 1,
+   "wire_od_mm": 1.0,
+   "deck_to_tub": false,
+   "routed_mm_each": {
+    "HW_Wire_Switch805_To_PololuEN": 116.1
+   },
+   "routed_max_mm": 116.1,
+   "cut_length_mm": 135.0,
+   "cut_length_in": 5.31
+  },
+  "BASE_Buttons_To_GPIO": {
+   "label": "8 switch signal wires (D-pad cradle N edge) -> Pi 5 header (pin 13 end)",
+   "group": "signal",
+   "conductors": 8,
+   "wire_od_mm": 1.3,
+   "deck_to_tub": true,
+   "routed_mm_each": {
+    "HW_Wire_Buttons_To_GPIO": 65.4
+   },
+   "routed_max_mm": 65.4,
+   "cut_length_mm": 145.0,
+   "cut_length_in": 5.71
+  },
+  "BASE_DPadGND_To_WAGOBtn": {
+   "label": "4 D-pad switch grounds -> button GND WAGO",
+   "group": "ground: switches -> WAGO",
+   "conductors": 4,
+   "wire_od_mm": 1.3,
+   "deck_to_tub": true,
+   "routed_mm_each": {
+    "HW_Wire_DPadGND_To_WAGOBtn": 35.2
+   },
+   "routed_max_mm": 35.2,
+   "cut_length_mm": 115.0,
+   "cut_length_in": 4.53
+  },
+  "BASE_BtnGND_To_WAGOBtn": {
+   "label": "4 button switch grounds -> button GND WAGO",
+   "group": "ground: switches -> WAGO",
+   "conductors": 4,
+   "wire_od_mm": 1.3,
+   "deck_to_tub": true,
+   "routed_mm_each": {
+    "HW_Wire_BtnGND_To_WAGOBtn": 56.2
+   },
+   "routed_max_mm": 56.2,
+   "cut_length_mm": 135.0,
+   "cut_length_in": 5.31
+  },
+  "BASE_Spk3885_To_GPIO_PWM": {
+   "label": "#3885 STEMMA speaker (3-wire) -> Pi 5 pin 32 (PWM0) end",
+   "group": "signal",
+   "conductors": 3,
+   "wire_od_mm": 1.2,
+   "deck_to_tub": true,
+   "routed_mm_each": {
+    "HW_Wire_Spk3885_To_GPIO_PWM": 24.7
+   },
+   "routed_max_mm": 24.7,
+   "cut_length_mm": 100.0,
+   "cut_length_in": 3.94
+  },
+  "BASE_Jewel_To_GPIO": {
+   "label": "NeoPixel Jewel (5V, GND, DIN) -> Pi 5 pin 40 (GPIO21) end",
+   "group": "signal",
+   "conductors": 3,
+   "wire_od_mm": 1.16,
+   "deck_to_tub": true,
+   "routed_mm_each": {
+    "HW_Wire_Jewel_To_GPIO": 49.2
+   },
+   "routed_max_mm": 49.2,
+   "cut_length_mm": 125.0,
+   "cut_length_in": 4.92
+  },
+  "BASE_GPS_uFL_Coax": {
+   "label": "GPS u.FL micro-coax -> ceramic patch",
+   "group": "signal",
+   "conductors": 1,
+   "wire_od_mm": 1.04,
+   "deck_to_tub": false,
+   "routed_mm_each": {
+    "HW_Wire_GPS_uFL_Coax": 9.2
+   },
+   "routed_max_mm": 9.2,
+   "cut_length_mm": 25.0,
+   "cut_length_in": 0.98
+  },
+  "BASE_GPS_To_GPIO_UART0": {
+   "label": "GPS 4-wire UART0 (VIN, GND, TX, RX) -> Pi 5 pins 8/10 end",
+   "group": "signal",
+   "conductors": 4,
+   "wire_od_mm": 1.1,
+   "deck_to_tub": false,
+   "routed_mm_each": {
+    "HW_Wire_GPS_To_GPIO_UART0": 45.4
+   },
+   "routed_max_mm": 45.4,
+   "cut_length_mm": 65.0,
+   "cut_length_in": 2.56
+  }
+ }
+}

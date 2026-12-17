@@ -1,0 +1,36 @@
+# GemmaDex runtime dependencies (Raspberry Pi OS Bookworm/Trixie, aarch64, Python 3.11+).
+# Install into a venv created with --system-site-packages so the apt package
+# python3-picamera2 (libcamera bindings) is visible; see scripts/setup_pi.sh.
+# Ranges are compatible-release bounds; on-device pinning: see software/README.md.
+
+# Core scientific / imaging
+numpy>=1.24,<3
+scipy>=1.10,<2
+pillow>=10.0,<14
+opencv-python-headless>=4.8,<5        # YuNet portrait guard (cv2.FaceDetectorYN)
+
+# Local AI runtimes
+onnxruntime>=1.17,<2                  # BioCLIP 2, Perch 2.0, Piper VITS voice
+faster-whisper>=1.0,<2                # offline speech-to-text (CTranslate2)
+
+# Audio
+sounddevice>=0.4.6,<1
+soundfile>=0.12.1,<1
+
+# Handheld UI
+pygame-ce>=2.5,<3                     # LGPL-2.1, used as an unmodified dynamic dependency
+
+# Web / API server (server.py)
+fastapi>=0.110,<1
+uvicorn>=0.23,<1
+python-multipart>=0.0.9,<1
+pydantic>=2.0,<3
+requests>=2.31,<3
+
+# Raspberry Pi hardware (GPIO deck, Sharp memory display on SPI0, GPS on UART0)
+pyserial>=3.5,<4
+gpiozero>=2.0,<3
+rpi-lgpio>=0.6,<1; sys_platform == 'linux' and platform_machine == 'aarch64'
+spidev>=3.6,<4; sys_platform == 'linux'
+adafruit-blinka>=8.40,<9; sys_platform == 'linux'
+adafruit-circuitpython-sharpmemorydisplay>=1.4,<2; sys_platform == 'linux'

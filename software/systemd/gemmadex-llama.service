@@ -1,0 +1,37 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# GemmaDex: llama.cpp server hosting Gemma 4 E2B on 127.0.0.1:8080 (systemd *user* unit).
+# Installed by software/scripts/setup_pi.sh into ~/.config/systemd/user/ with
+# @GEMMADEX_HOME@ replaced by the repository path. Manage with:
+#   systemctl --user enable --now gemmadex-llama
+#   journalctl --user -u gemmadex-llama -f
+
+[Unit]
+Description=GemmaDex local LLM server (llama.cpp + Gemma 4 E2B)
+After=default.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/gemmadex/gemmadex.env
+# Optional: copy hot model files into RAM first (speeds up cold starts from USB storage).
+ExecStartPre=-/bin/bash @GEMMADEX_HOME@/software/scripts/preload_models_to_ram.sh --mode auto
+ExecStart=/bin/bash @GEMMADEX_HOME@/software/scripts/start_llama_server.sh
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=300
+Nice=5
+
+[Install]
+WantedBy=default.target
