@@ -16,6 +16,6 @@
 # Not required at runtime on the Raspberry Pi 5 (the device runs ONNX Runtime).
 torch>=2.1,<3
 open-clip-torch>=2.24,<4
-onnx>=1.15,<2
+onnx>=1.23.2,<2
 onnxruntime>=1.17,<2
 numpy>=1.24,<3
