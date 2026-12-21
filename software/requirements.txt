@@ -21,7 +21,7 @@ soundfile>=0.12.1,<1
 pygame-ce>=2.5,<3                     # LGPL-2.1, used as an unmodified dynamic dependency
 
 # Web / API server (server.py)
-fastapi>=0.110,<1
+fastapi>=0.168.1,<1
 uvicorn>=0.23,<1
 python-multipart>=0.0.9,<1
 pydantic>=2.0,<3
