@@ -14,7 +14,7 @@ onnxruntime>=1.17,<2                  # BioCLIP 2, Perch 2.0, Piper VITS voice
 faster-whisper>=1.0,<2                # offline speech-to-text (CTranslate2)
 
 # Audio
-sounddevice>=0.4.6,<1
+sounddevice>=0.5.6,<1
 soundfile>=0.14.0,<1
 
 # Handheld UI
