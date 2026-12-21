@@ -1,0 +1,4 @@
+# Downloaded vendor 3D models live here. They are not redistributable, so never commit them.
+# See ../fetch_vendor_cad.py and ../README.md ("Vendor CAD policy").
+*
+!.gitignore

@@ -1,0 +1,39 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# GemmaDex: handheld UI (main DSI display + memory display + GPIO controls), systemd *user* unit.
+# Runs inside the desktop (Wayland) session of the logged-in user. Installed by
+# software/scripts/setup_pi.sh. Manage with:
+#   systemctl --user enable --now gemmadex
+#   journalctl --user -u gemmadex -f
+# The user needs the gpio, spi, video, audio and input groups (default on Raspberry Pi OS).
+
+[Unit]
+Description=GemmaDex handheld field guide UI
+After=graphical-session.target gemmadex-llama.service
+Wants=gemmadex-llama.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/gemmadex/gemmadex.env
+Environment=PYTHONUNBUFFERED=1
+Environment=WAYLAND_DISPLAY=wayland-0
+ExecStart=/bin/bash @GEMMADEX_HOME@/software/scripts/start_gui.sh --dsi
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=240
+
+[Install]
+WantedBy=graphical-session.target default.target

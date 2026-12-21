@@ -1,0 +1,1357 @@
+{
+ "_about": "GemmaDex hardware data used by the documentation tools in docs/tools/: bill of materials, fastener schedule, Raspberry Pi 5 GPIO pin map, cable template and print plates. Cable lengths come from docs/tools/cable_lengths.json (exported by hardware/cad/cable_routing.py). The authoritative purchasing list is hardware/BOM.csv.",
+ "bom": {
+  "buy": [
+   {
+    "part": "Top Screen: Waveshare 3.5-inch Touchscreen",
+    "for": "Color camera viewfinder and touch controls in the top lid",
+    "price_usd": 32.99,
+    "qty": 1,
+    "url": "https://www.waveshare.com/3.5inch-dsi-lcd-e.htm"
+   },
+   {
+    "part": "Bottom Screen: Adafruit Sharp Memory Display 2.7-inch",
+    "for": "Sunlight-readable screen that streams the field guide entry text",
+    "price_usd": 44.95,
+    "qty": 1,
+    "url": "https://www.mouser.com/ProductDetail/Adafruit/4694"
+   },
+   {
+    "part": "Camera: Raspberry Pi Camera Module 3",
+    "for": "12MP autofocus camera for close-up plants/insects and distant birds",
+    "price_usd": 29.25,
+    "qty": 1,
+    "url": "https://www.pishop.us/product/raspberry-pi-camera-module-3/"
+   },
+   {
+    "part": "Ribbon Cables 300mm (2-pack)",
+    "for": "Longer flat cables so the screen and camera reach through the hinge",
+    "price_usd": 3.95,
+    "qty": 2,
+    "url": "https://www.pishop.us/product/camera-cable-for-raspberry-pi-5/"
+   },
+   {
+    "part": "Battery: Adafruit 10050mAh Lithium Ion Pack",
+    "for": "Rechargeable pack that runs the GemmaDex in the field",
+    "price_usd": 29.95,
+    "qty": 1,
+    "url": "https://www.adafruit.com/product/5035"
+   },
+   {
+    "part": "5V Boost Converter: Pololu U3V70A, set to 5.15 V (same board as the U3V70F5)",
+    "for": "Turns the 3.7V battery into the steady 5V the Pi needs (see docs/POWER.md)",
+    "price_usd": 29.95,
+    "qty": 1,
+    "url": "https://www.pololu.com/product/2890"
+   },
+   {
+    "part": "USB-C Charger: Adafruit bq24074",
+    "for": "Recharges the batteries over USB-C while the GemmaDex runs",
+    "price_usd": 14.95,
+    "qty": 1,
+    "url": "https://www.adafruit.com/product/4755"
+   },
+   {
+    "part": "Speaker: Adafruit STEMMA Speaker, plug-and-play audio amplifier (#3885)",
+    "for": "Plays spoken field guide descriptions aloud (PWM audio on GPIO 13)",
+    "price_usd": 5.95,
+    "qty": 1,
+    "url": "https://www.adafruit.com/product/3885"
+   },
+   {
+    "part": "Microphone: INMP441 I2S MEMS microphone module (round, Ø14 mm)",
+    "for": "Captures bird calls and voice questions (I2S on GPIO 18/19/20)",
+    "qty": 1
+   },
+   {
+    "part": "GPS module: 5-pin UART GPS breakout + 25 × 25 mm u.FL ceramic patch antenna",
+    "for": "Live NMEA coordinates on UART0 (Pins 8/10) for location-aware species ranking",
+    "price_usd": 24.95,
+    "qty": 1
+   },
+   {
+    "part": "M2 / M2.5 screw assortment (no brass inserts needed)",
+    "for": "53 screws (49 into PLA crush-rib bosses, 4 into the main display's own standoffs): 4× M2×3 (camera blind bosses, never longer), 8× M2×5, 10× M2.5×4, 19× M2.5×5, 12× M2.5×6 (M2.5×8 also fits the 2 hinge knuckles)",
+    "price_usd": 9.99,
+    "qty": 1
+   },
+   {
+    "part": "Raspberry Pi 5 (16GB)",
+    "for": "Main computer that runs the offline Gemma AI model",
+    "price_usd": 120.0,
+    "qty": 1
+   },
+   {
+    "part": "Raspberry Pi 5 Active Cooler",
+    "for": "Clip-on fan and heatsink to keep the Pi cool",
+    "price_usd": 5.0,
+    "qty": 1
+   },
+   {
+    "part": "USB 3 flash drive, low profile (Samsung FIT Plus or similar), optional",
+    "for": "Optional second drive for the AI models and saved nature sightings (a 128 GB A2 microSD card can hold everything)",
+    "price_usd": 28.0,
+    "qty": 1
+   },
+   {
+    "part": "Hinge kit: clamshell replacement click-hinge kit (11 × 6 mm click/detent cartridge with a double-D key block, plus a Ø6.5 × 4.4 mm split steel sleeve)",
+    "for": "Right side: the cartridge body is epoxy-potted into 07b against its built-in stop (+0.35 mm gap, 4 shear-key grooves + outer vent) and the double-D key block is epoxy-potted into the right 07a knuckle socket (4.88 mm across flats, Ø7.62 mm round, 1.80 mm deep, 4 shear-key grooves + outer vent). Left side: the split steel sleeve dry-presses on 07b's Ø5.72 mm journal inside the left 07a knuckle.",
+    "price_usd": 3.99,
+    "qty": 1
+   }
+  ],
+  "fasteners": [
+   {
+    "size": "M2 × 3 mm",
+    "head": "Pan",
+    "qty": 4,
+    "step": "Step 09 (upper lid)",
+    "where": "Pi Camera Module 3 → 4 blind bosses in 03_lid_back_shell (after dropping 06_camera_ring in from inside first). The bores are 2.0 mm deep: a longer screw bottoms out before it clamps the board. This length comes from the CAD and has not been checked on a printed lid yet."
+   },
+   {
+    "size": "M2 × 5 mm",
+    "head": "Pan",
+    "qty": 8,
+    "step": "Steps 08 & 10",
+    "where": "2× Pololu U3V70A (or U3V70F5) diagonal tub bosses · 4× #3885 speaker under the deck grille (Step 08) · 2× 07c_hinge_ribbon_cap into the 07b spine at the 172° open stop (Step 10)"
+   },
+   {
+    "size": "M2.5 × 4 mm",
+    "head": "Pan",
+    "qty": 10,
+    "step": "Steps 08 & 09",
+    "where": "4× Adafruit #4755 USB-C charger under 02_upper_control_deck (Step 08) · 4× Sharp 2.7\" on 04_lid_front_bezel (never longer: a 5 mm screw bottoms out and can mark the front face) · 2× 05p_mic_retainer over the INMP441 mic (optional, hot glue also works) (Step 09)"
+   },
+   {
+    "size": "M2.5 × 5 mm",
+    "head": "Pan",
+    "qty": 19,
+    "step": "Steps 08 & 09",
+    "where": "4× Pi 5 + 1× 05m slide-switch clamp in the tub · 4× 05j D-pad cradle + 4× 05i action-button cradle + 2× 05n pill keeper under the deck (Step 08) · 4× Waveshare 3.5\" driven outside → in through 03_lid_back_shell into the display standoffs (Step 09)"
+   },
+   {
+    "size": "M2.5 × 6 mm",
+    "head": "Pan",
+    "qty": 12,
+    "step": "Step 10",
+    "where": "2× 07b_hinge_lid_barrel onto 03_lid_back_shell · 2× 07a knuckles through their 4.5 mm tenons into the tub mortises (M2.5 × 8 mm also fits) · 4× lid bezel corners (03 ↔ 04) · 4× tub corners (01 ↔ 02, from underneath — 37.9 mm deep Ø5.5 mm counterbores: use a round-shaft PH0/PH1 driver at least 40 mm long)"
+   }
+  ]
+ },
+ "gpio_pins": [
+  {
+   "pin": 1,
+   "label": "3.3V LID",
+   "detail": "3.3V ONLY (ORANGE · Inner Square Pin 1 · NO WAGO!): 155 mm -> Bottom Adapter Trace 1 ● <-> Top Adapter Trace 1 ● -> Sharp VIN + INMP441 Mic VDD (5V destroys Mic!)",
+   "groups": "v33,sharp,audio,splits",
+   "color": "#F97316"
+  },
+  {
+   "pin": 2,
+   "label": "5V IN #1",
+   "detail": "5V RAIL (RED · Outer Row): +5V WAGO Lever 2 -> Red wire #1 of 2 twisted (200 mm · shares 2.2A load with Pin 4)",
+   "groups": "v5,power,splits",
+   "color": "#DC2626"
+  },
+  {
+   "pin": 3,
+   "label": "GPIO 2",
+   "detail": "Free (I2C1 SDA)",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 4,
+   "label": "5V IN #2",
+   "detail": "5V RAIL (RED · Outer Row): +5V WAGO Lever 2 -> Red wire #2 of 2 twisted (200 mm · shares 2.2A load with Pin 2; Speaker & Light Gem 5V land in +5V WAGO Lever 3!)",
+   "groups": "v5,power,splits",
+   "color": "#DC2626"
+  },
+  {
+   "pin": 5,
+   "label": "GPIO 3",
+   "detail": "Free (I2C1 SCL)",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 6,
+   "label": "GND #1",
+   "detail": "Power GND WAGO Lever 3 -> Pi Pins 6 & 9 (210 mm · 18–20 AWG)",
+   "groups": "gnd,power,splits",
+   "color": "#374151"
+  },
+  {
+   "pin": 7,
+   "label": "GPIO 4",
+   "detail": "Free",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 8,
+   "label": "TXD0 <- RX",
+   "detail": "5-Pin GPS RXD / RX wire (UART0 TXD0, GPIO 14 · 115 mm)",
+   "groups": "gps",
+   "color": "#0EA5E9"
+  },
+  {
+   "pin": 9,
+   "label": "GND #2",
+   "detail": "Power GND WAGO Lever 3 -> Pi Pins 6 & 9 (210 mm · 18–20 AWG)",
+   "groups": "gnd,power,splits",
+   "color": "#374151"
+  },
+  {
+   "pin": 10,
+   "label": "RXD0 <- TX",
+   "detail": "5-Pin GPS TXD / TX wire (UART0 RXD0, GPIO 15 · 115 mm)",
+   "groups": "gps",
+   "color": "#10B981"
+  },
+  {
+   "pin": 11,
+   "label": "BTN E",
+   "detail": "5i QTEATAK Red Cap East [SCAN] (GPIO 17 · 145 mm)",
+   "groups": "buttons",
+   "color": "#DC2626"
+  },
+  {
+   "pin": 12,
+   "label": "MIC SCK",
+   "detail": "Round INMP441 SCK -> Top Adapter Trace 6 <-> Bottom Adapter Trace 6 (GPIO 18 · PCM_CLK)",
+   "groups": "audio",
+   "color": "#7C3AED"
+  },
+  {
+   "pin": 13,
+   "label": "BTN S",
+   "detail": "5i QTEATAK Blue Cap South [BACK] (GPIO 27 · 145 mm)",
+   "groups": "buttons",
+   "color": "#2563EB"
+  },
+  {
+   "pin": 14,
+   "label": "BTNS GND",
+   "detail": "5-Lever Button GND WAGO Lever 5 -> All 8 Switches (2+2 5j in L1–2 + 2+2 5i in L3–4 · 140 mm)",
+   "groups": "gnd,buttons,splits",
+   "color": "#111827"
+  },
+  {
+   "pin": 15,
+   "label": "SHARP CS",
+   "detail": "Sharp Pin 6 CS Active-HIGH -> Top Adapter Trace 5 <-> Bottom Adapter Trace 5 (GPIO 22)",
+   "groups": "sharp",
+   "color": "#10B981"
+  },
+  {
+   "pin": 16,
+   "label": "DPAD UP",
+   "detail": "5j Cross D-Pad UP Capless SMD (GPIO 23 · 140 mm)",
+   "groups": "buttons",
+   "color": "#7C3AED"
+  },
+  {
+   "pin": 17,
+   "label": "3.3V GPS",
+   "detail": "3.3V ONLY (ORANGE · Inner Row Pin 17 · NO WAGO!): 5-Pin GPS VCC (115 mm · keeps TXD at 3.3V)",
+   "groups": "v33,gps,splits",
+   "color": "#F97316"
+  },
+  {
+   "pin": 18,
+   "label": "BTN W",
+   "detail": "5i QTEATAK Black Cap West [LISTEN Bird] (GPIO 24 · 145 mm)",
+   "groups": "buttons",
+   "color": "#1E293B"
+  },
+  {
+   "pin": 19,
+   "label": "SHARP DI",
+   "detail": "Sharp Pin 5 DI -> Top Adapter Trace 4 <-> Bottom Adapter Trace 4 (GPIO 10 · SPI0 MOSI)",
+   "groups": "sharp",
+   "color": "#CA8A04"
+  },
+  {
+   "pin": 20,
+   "label": "JEWEL GND",
+   "detail": "#2226 Light Gem GND (120 mm Black · direct female socket onto Pin 20 — NO WAGO!)",
+   "groups": "gnd,buttons,splits",
+   "color": "#374151"
+  },
+  {
+   "pin": 21,
+   "label": "GPIO 9",
+   "detail": "Free (SPI0 MISO)",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 22,
+   "label": "BTN N",
+   "detail": "5i QTEATAK Yellow Cap North [ASK Q&A] (GPIO 25 · 145 mm)",
+   "groups": "buttons",
+   "color": "#D97706"
+  },
+  {
+   "pin": 23,
+   "label": "SHARP CLK",
+   "detail": "Sharp Pin 4 CLK -> Top Adapter Trace 3 <-> Bottom Adapter Trace 3 (GPIO 11 · SPI0 SCLK)",
+   "groups": "sharp",
+   "color": "#3B82F6"
+  },
+  {
+   "pin": 24,
+   "label": "GPIO 8 CE0",
+   "detail": "Kernel SPI0 CE0 (Keep Empty for software default Pin 15, or set SHARP_CS=8 if wired here)",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 25,
+   "label": "GPS GND",
+   "detail": "5-Pin u.FL Sky GPS GND (115 mm · direct female socket — NO WAGO!)",
+   "groups": "gnd,gps,splits",
+   "color": "#374151"
+  },
+  {
+   "pin": 26,
+   "label": "GPIO 7",
+   "detail": "Free (SPI0 CE1)",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 27,
+   "label": "ID_SD",
+   "detail": "Reserved EEPROM",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 28,
+   "label": "ID_SC",
+   "detail": "Reserved EEPROM",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 29,
+   "label": "DPAD LEFT",
+   "detail": "5j Cross D-Pad LEFT Capless SMD (GPIO 5 · 140 mm)",
+   "groups": "buttons",
+   "color": "#7C3AED"
+  },
+  {
+   "pin": 30,
+   "label": "GND",
+   "detail": "Free GND (used for 5i GND only if splitting buttons across two 3-lever 221-413 WAGOs)",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 31,
+   "label": "DPAD RIGHT",
+   "detail": "5j Cross D-Pad RIGHT Capless SMD (GPIO 6 · 140 mm)",
+   "groups": "buttons",
+   "color": "#7C3AED"
+  },
+  {
+   "pin": 32,
+   "label": "GPIO 12",
+   "detail": "Reserved (audremap-pi5 PWM0)",
+   "groups": "",
+   "color": ""
+  },
+  {
+   "pin": 33,
+   "label": "SPK SIG",
+   "detail": "#3885 STEMMA Speaker Pad 1 SIG (GPIO 13 PWM1 · 95 mm)",
+   "groups": "audio",
+   "color": "#F59E0B"
+  },
+  {
+   "pin": 34,
+   "label": "LID GND",
+   "detail": "1× 155 mm -> Bottom Adapter Trace 2 <-> Top Adapter Trace 2 (Sharp GND + INMP441 GND & L/R · direct socket)",
+   "groups": "gnd,sharp,audio,splits",
+   "color": "#374151"
+  },
+  {
+   "pin": 35,
+   "label": "MIC WS",
+   "detail": "Round INMP441 WS -> Top Adapter Trace 7 <-> Bottom Adapter Trace 7 (GPIO 19 · PCM_FS)",
+   "groups": "audio",
+   "color": "#06B6D4"
+  },
+  {
+   "pin": 36,
+   "label": "JEWEL DIN",
+   "detail": "#2226 Light Gem DATA IN (GPIO 16 RP1 PIO · 120 mm Green · direct female socket — NO WAGO!)",
+   "groups": "buttons",
+   "color": "#10B981"
+  },
+  {
+   "pin": 37,
+   "label": "DPAD DOWN",
+   "detail": "5j Cross D-Pad DOWN Capless SMD (GPIO 26 · 140 mm)",
+   "groups": "buttons",
+   "color": "#7C3AED"
+  },
+  {
+   "pin": 38,
+   "label": "MIC SD",
+   "detail": "Round INMP441 SD -> Top Adapter Trace 8 <-> Bottom Adapter Trace 8 (GPIO 20 · PCM_DIN)",
+   "groups": "audio",
+   "color": "#10B981"
+  },
+  {
+   "pin": 39,
+   "label": "SPK GND",
+   "detail": "#3885 STEMMA Speaker Pad 3 GND (95 mm · direct female socket — NO WAGO!)",
+   "groups": "gnd,audio,splits",
+   "color": "#374151"
+  },
+  {
+   "pin": 40,
+   "label": "GPIO 21",
+   "detail": "Free",
+   "groups": "",
+   "color": ""
+  }
+ ],
+ "wire_overrides_mm": {},
+ "cables": {
+  "status": "Hand-written cable template (names, colours, lanes, groups, base part boxes). Every ribbon/wire number and ribbon polyline is overridden from docs/tools/cable_lengths.json by cable_data.py.",
+  "source": "hardware/cad/cable_routing.py + hardware/cad/build_gemmadex.py constants",
+  "ribbons": [
+   {
+    "id": "dsi",
+    "name": "Main display DSI ribbon",
+    "from": "Waveshare 3.5\" 15-pin (LEFT / -X side)",
+    "to": "Pi 5 CAM/DISP 0 (22-pin)",
+    "stock_mm": 300,
+    "stock_label": "300 mm DISPLAY cable, 22-pin to 15-pin (Pi 5 'Standard-Mini')",
+    "routed_mm": 265,
+    "width_mm": 16.0,
+    "color": "#E8892B",
+    "lane": "Hinge LEFT lane (X -17.2..-1.2)",
+    "why": "The connector is on the display's left side. The ribbon runs down the lid, through the left hinge lane and straight to the Pi slot under it, without crossing the camera ribbon. A 200 mm cable is too short.",
+    "path": [
+     [
+      "Lid: Waveshare ZIF → U-turn → fold 1 → back-plate run → folds 2+3 → hinge",
+      145
+     ],
+     [
+      "Hinge loop (breathes 8.9–12 mm, 0°↔180°)",
+      12
+     ],
+     [
+      "Base: hinge → 2 folds → Pi CAM/DISP 0",
+      108
+     ]
+    ],
+    "slack_where": "spare length lies loose in the lid"
+   },
+   {
+    "id": "csi",
+    "name": "Rear camera CSI ribbon",
+    "from": "Pi Camera Module 3 (15-pin, exits SOUTH)",
+    "to": "Pi 5 CAM/DISP 1 (22-pin)",
+    "stock_mm": 300,
+    "stock_label": "300 mm CAMERA cable, 22-pin to 15-pin",
+    "routed_mm": 232,
+    "width_mm": 16.0,
+    "color": "#C2410C",
+    "lane": "Hinge RIGHT lane (X -0.8..15.2)",
+    "why": "The camera sits at the far end of the lid. Its ribbon runs toward the hinge, through the right hinge lane and on to the Pi.",
+    "path": [
+     [
+      "Lid: Cam 3 ZIF → straight run → 2 folds → hinge",
+      124
+     ],
+     [
+      "Hinge loop",
+      12
+     ],
+     [
+      "Base: hinge → 2 folds → Pi CAM/DISP 1",
+      96
+     ]
+    ],
+    "slack_where": "spare length lies loose in the lid"
+   },
+   {
+    "id": "ffc",
+    "name": "Lid I/O ribbon (12-pin FFC)",
+    "from": "Lid MTCELL 12-pin converter (centre-east of the lid)",
+    "to": "Base MTCELL 12-pin converter (NE corner of deck)",
+    "stock_mm": 250,
+    "stock_label": "250 × 6.5 mm 12-pin 0.5 mm pitch B-type FFC",
+    "routed_mm": 108,
+    "width_mm": 6.5,
+    "color": "#2563EB",
+    "lane": "Tucked UNDER the CSI in the right lane (X 8.4..14.9)",
+    "why": "Both adapter boards sit close to the hinge. The spare length lies loose next to the lid adapter. If you buy again, 150 mm is plenty.",
+    "path": [
+     [
+      "Lid: converter ZIF → 2 folds → hinge",
+      51
+     ],
+     [
+      "Hinge loop",
+      12
+     ],
+     [
+      "Base: hinge → fold → J-hook into base converter ZIF",
+      45
+     ]
+    ],
+    "slack_where": "spare length lies loose next to the lid adapter"
+   }
+  ],
+  "wires": [
+   {
+    "id": "sharp",
+    "group": "Lid",
+    "name": "Sharp 2.7\" -> Lid converter",
+    "count": 5,
+    "mm": 80,
+    "awg": "28–30",
+    "detail": "Sharp pads 1, 3, 4, 5, 6 → Top (lid) adapter Traces 1–5 · routed 60 mm + service loop"
+   },
+   {
+    "id": "mic",
+    "group": "Lid",
+    "name": "INMP441 mic -> Lid converter (along the east wall)",
+    "count": 5,
+    "mm": 105,
+    "awg": "28–30",
+    "detail": "VDD → Trace 1, GND → Trace 2 (L/R bridged to GND on the mic board), SCK / WS / SD → Traces 6 / 7 / 8 of the Top (lid) adapter"
+   },
+   {
+    "id": "baseconv",
+    "group": "Base",
+    "name": "Base converter -> Pi 5 GPIO",
+    "count": 8,
+    "mm": 115,
+    "awg": "28–30",
+    "detail": "Bottom (base) adapter Traces 1–8 → Pi pins 1, 34, 23, 19, 15, 12, 35, 38 (Traces 9–12 open) · run UNDER the ribbons"
+   },
+   {
+    "id": "dpad",
+    "group": "Deck",
+    "name": "5j D-pad switches -> GPIO + Button WAGO",
+    "count": 9,
+    "mm": 140,
+    "awg": "28–30",
+    "detail": "UP 16, DOWN 37, LEFT 29, RIGHT 31 (4× 140 mm) + 4× 120 mm Black GND into 5-lever WAGO Levers 1–2 + 1× 140 mm Lever 5 -> Pin 14"
+   },
+   {
+    "id": "action",
+    "group": "Deck",
+    "name": "5i action-button switches -> GPIO + Button WAGO",
+    "count": 8,
+    "mm": 145,
+    "awg": "28–30",
+    "detail": "east 11, south 13, north 22, west 18 (4× 145 mm) + 4× 120 mm Black GND into same 5-lever WAGO Levers 3–4 (shares Pin 14)"
+   },
+   {
+    "id": "gps",
+    "group": "Deck",
+    "name": "5-pin GPS -> GPIO",
+    "count": 4,
+    "mm": 95,
+    "awg": "28–30",
+    "detail": "VCC 17, GND 25, TXD -> 10, RXD -> 8 (PPS empty) + factory u.FL coax, loop R >= 5 mm"
+   },
+   {
+    "id": "spk",
+    "group": "Deck",
+    "name": "#3885 speaker -> GPIO + +5V WAGO",
+    "count": 3,
+    "mm": 85,
+    "awg": "26–28",
+    "detail": "SIG 33, GND 39; 3-5V into +5V WAGO Lever 3 (with the #2226 Light Gem PWR 5V lead)"
+   },
+   {
+    "id": "chg",
+    "group": "Tub power",
+    "name": "#4755 BATT+ (direct → Pololu VIN) & GND (→ Power GND WAGO)",
+    "count": 2,
+    "mm": 65,
+    "awg": "18–20",
+    "detail": "BATT (+) 140 mm direct → Pololu VIN (skip LOAD, no +VBAT WAGO); GND (−) 105 mm → Power GND WAGO Lever 1"
+   },
+   {
+    "id": "boostin",
+    "group": "Tub power",
+    "name": "Pololu VOUT/GND -> +5V & GND WAGOs",
+    "count": 2,
+    "mm": 75,
+    "awg": "18–20",
+    "detail": "Pololu VOUT (100 mm, 1 wire) -> +5V WAGO Lever 1; Pololu GND (70 mm, 1 wire) -> Power GND WAGO Lever 2"
+   },
+   {
+    "id": "boostout",
+    "group": "Tub power",
+    "name": "+5V & GND WAGOs -> Pi 5V/GND",
+    "count": 2,
+    "mm": 115,
+    "awg": "18–20",
+    "detail": "+5V WAGO Lever 2 -> Pi Pins 2 & 4 (200 mm); Power GND WAGO Lever 3 -> Pi Pins 6 & 9 (210 mm)"
+   },
+   {
+    "id": "switch",
+    "group": "Tub power",
+    "name": "SS12D00 slide switch -> Pololu EN & GND WAGO",
+    "count": 2,
+    "mm": 115,
+    "awg": "26–28",
+    "detail": "Centre pin twists with Pololu GND into Power GND WAGO Lever 2; one outer pin → Pololu EN"
+   }
+  ],
+  "geometry": {
+   "note": "Closed-lid frame coordinates, mm. Lid y grows toward the hinge (+72); base hinge anchor y = 68.6.",
+   "dsi_band_x": [
+    -31.6,
+    -15.6
+   ],
+   "slack": {
+    "dsi": [
+     -31.6,
+     -15.6,
+     20.0,
+     36.0
+    ],
+    "csi": [
+     -0.8,
+     15.2,
+     38.0,
+     54.5
+    ],
+    "ffc": [
+     19.5,
+     45.5,
+     21.0,
+     45.0
+    ]
+   },
+   "lid_conv": [
+    19.5,
+    45.5,
+    21.0,
+    45.0
+   ],
+   "base_conv": [
+    16.2,
+    42.2,
+    35.8,
+    59.8
+   ],
+   "hinge_lanes": {
+    "dsi": [
+     -17.2,
+     -1.2
+    ],
+    "csi": [
+     -0.8,
+     15.2
+    ],
+    "ffc": [
+     8.4,
+     14.9
+    ]
+   },
+   "dsi": {
+    "lid": [
+     [
+      -38.6,
+      -33.6
+     ],
+     [
+      -23.6,
+      -33.6
+     ],
+     [
+      -23.6,
+      45.0
+     ],
+     [
+      -9.2,
+      45.0
+     ],
+     [
+      -9.2,
+      65.0
+     ]
+    ],
+    "hairpin": [
+     -38.6,
+     -33.6
+    ],
+    "folds": [
+     [
+      -38.6,
+      -33.6,
+      "U"
+     ],
+     [
+      -23.6,
+      -33.6,
+      "1"
+     ],
+     [
+      -23.6,
+      45.0,
+      "2"
+     ],
+     [
+      -9.2,
+      45.0,
+      "3"
+     ]
+    ],
+    "base": [
+     [
+      -9.2,
+      68.6
+     ],
+     [
+      -9.2,
+      54.5
+     ],
+     [
+      20.9,
+      54.5
+     ],
+     [
+      20.9,
+      19.75
+     ],
+     [
+      11.3,
+      19.75
+     ]
+    ]
+   },
+   "csi": {
+    "lid": [
+     [
+      0.0,
+      -40.5
+     ],
+     [
+      0.0,
+      26.0
+     ],
+     [
+      7.2,
+      26.0
+     ],
+     [
+      7.2,
+      65.0
+     ]
+    ],
+    "folds": [
+     [
+      0.0,
+      26.0,
+      "a"
+     ],
+     [
+      7.2,
+      26.0,
+      "b"
+     ]
+    ],
+    "base": [
+     [
+      7.2,
+      68.6
+     ],
+     [
+      7.2,
+      54.5
+     ],
+     [
+      26.0,
+      54.5
+     ],
+     [
+      26.0,
+      19.75
+     ],
+     [
+      16.4,
+      19.75
+     ]
+    ]
+   },
+   "ffc": {
+    "lid": [
+     [
+      32.5,
+      45.0
+     ],
+     [
+      32.5,
+      54.0
+     ],
+     [
+      11.65,
+      54.0
+     ],
+     [
+      11.65,
+      65.0
+     ]
+    ],
+    "folds": [],
+    "base": [
+     [
+      11.65,
+      68.6
+     ],
+     [
+      11.65,
+      59.1
+     ],
+     [
+      29.2,
+      59.1
+     ],
+     [
+      29.2,
+      59.8
+     ]
+    ]
+   },
+   "mic_wires": {
+    "lid": [
+     [
+      33.5,
+      -53.5
+     ],
+     [
+      48.4,
+      -48.0
+     ],
+     [
+      48.4,
+      30.0
+     ],
+     [
+      45.5,
+      33.0
+     ]
+    ]
+   },
+   "sharp_wires": {
+    "lid": [
+     [
+      0.0,
+      57.2
+     ],
+     [
+      18.0,
+      52.0
+     ],
+     [
+      22.0,
+      45.0
+     ]
+    ]
+   },
+   "base_wires": {
+    "base": [
+     [
+      42.2,
+      45.0
+     ],
+     [
+      46.0,
+      45.0
+     ],
+     [
+      46.0,
+      52.0
+     ],
+     [
+      10.0,
+      57.0
+     ]
+    ]
+   },
+   "base_parts": {
+    "_note": "Tub-frame XY boxes [x0, x1, y0, y1] mm from hardware/cad/build_gemmadex.py constants (PI_X0 -48.60 / PI_Y0 +3.90 / PI_PCB_Z0 +4.14).",
+    "pi5": [
+     -48.6,
+     36.4,
+     3.9,
+     59.9
+    ],
+    "gpio": [
+     -41.5,
+     9.3,
+     54.9,
+     57.6
+    ],
+    "eth": [
+     36.4,
+     39.4,
+     6.1,
+     22.1
+    ],
+    "usb3_blue": [
+     36.4,
+     39.4,
+     26.35,
+     39.65
+    ],
+    "usb2": [
+     36.4,
+     39.4,
+     44.25,
+     57.55
+    ],
+    "fitplus": [
+     27.6,
+     51.2,
+     23.6,
+     42.4
+    ],
+    "battery": [
+     -35.8,
+     30.8,
+     -53.75,
+     1.55
+    ],
+    "batt_leads": [
+     -35.8,
+     -53.75
+    ],
+    "wago_l": [
+     -37.0,
+     -18.4,
+     -67.4,
+     -59.0
+    ],
+    "wago_r": [
+     24.2,
+     42.8,
+     -67.4,
+     -59.0
+    ],
+    "pololu": [
+     34.4,
+     49.64,
+     -44.5,
+     -3.86
+    ],
+    "chg4755_deck": [
+     -10.15,
+     23.15,
+     -69.65,
+     -41.7
+    ],
+    "gps": [
+     -46.0,
+     -30.0,
+     0.7,
+     22.7
+    ],
+    "speaker_deck": [
+     -26.55,
+     10.28,
+     15.26,
+     45.74
+    ],
+    "dpad_5j": [
+     -48.0,
+     -12.0,
+     -40.0,
+     -2.0
+    ],
+    "action_5i": [
+     12.0,
+     48.0,
+     -40.0,
+     -2.0
+    ],
+    "switch_ss12": [
+     -51.4,
+     -46.2,
+     -8.5,
+     0.5
+    ],
+    "mipi_y": [
+     4.5,
+     20.1
+    ]
+   }
+  }
+ },
+ "print": {
+  "printer": "Original Prusa MK4 (Input Shaper), 0.4 mm nozzle, PrusaSlicer 2.9.x",
+  "prusa_recipe": [
+   [
+    "Print settings preset",
+    "0.20mm STRUCTURAL"
+   ],
+   [
+    "Perimeters",
+    "4"
+   ],
+   [
+    "Infill",
+    "20% · Gyroid"
+   ],
+   [
+    "Supports",
+    "None"
+   ],
+   [
+    "Brim",
+    "per part (see plate)"
+   ],
+   [
+    "Orientation",
+    "already correct · import, then press A to arrange"
+   ]
+  ],
+  "plates": [
+   {
+    "n": 1,
+    "slug": "terracotta_shells",
+    "file": "hardware/print_profiles/plate1_terracotta_shells.3mf",
+    "name": "Terracotta shells",
+    "spool": "Terracotta PLA",
+    "hex": "#BA5B3C",
+    "txt": "#FFFFFF",
+    "est": "~8h 31m · 160 g",
+    "settings": [
+     [
+      "Print settings preset",
+      "0.20mm STRUCTURAL"
+     ],
+     [
+      "Perimeters",
+      "4"
+     ],
+     [
+      "Infill",
+      "20% · Gyroid"
+     ],
+     [
+      "Supports",
+      "None"
+     ],
+     [
+      "Brim",
+      "per part (see plate)"
+     ],
+     [
+      "Orientation",
+      "already correct · import, then press A to arrange"
+     ]
+    ],
+    "parts": [
+     {
+      "code": "01_bottom_tub_shell",
+      "label": "Bottom tub shell",
+      "note": "flat bottom down · 40.1 mm deep tub with 7.05 mm under-battery wire vault, vents, West-wall GPS card slot, sliding WAGO rails & two hinge mortises · prints without supports"
+     },
+     {
+      "code": "03_lid_back_shell",
+      "label": "Lid back shell",
+      "note": "outer roof down · 4 blind M2×3 camera bosses (never longer)"
+     },
+     {
+      "code": "05n_pill_led_shroud",
+      "label": "Pill keeper",
+      "note": ""
+     },
+     {
+      "code": "06_camera_ring",
+      "label": "Rear camera ring",
+      "note": "prints legs down on its inner (camera-side) face · 3 mm brim · drops into the lid from inside before the camera"
+     },
+     {
+      "code": "05e_pill_button_cap",
+      "label": "Upper-left pill cap",
+      "note": "3 mm brim"
+     },
+     {
+      "code": "05m_slide_switch_clamp",
+      "label": "Slide-switch clamp",
+      "note": "3 mm brim"
+     }
+    ],
+    "brim": {
+     "06_camera_ring": 3,
+     "05e_pill_button_cap": 3,
+     "05m_slide_switch_clamp": 3
+    }
+   },
+   {
+    "n": 2,
+    "slug": "creme_faceplates",
+    "file": "hardware/print_profiles/plate2_creme_faceplates.3mf",
+    "name": "Creme faceplates",
+    "spool": "Creme PLA (plain, non-metallic)",
+    "hex": "#F2ECE0",
+    "txt": "#3B2F2A",
+    "est": "~3h 51m · 74 g",
+    "settings": [
+     [
+      "Print settings preset",
+      "0.20mm STRUCTURAL"
+     ],
+     [
+      "Perimeters",
+      "4"
+     ],
+     [
+      "Infill",
+      "20% · Gyroid"
+     ],
+     [
+      "Supports",
+      "None"
+     ],
+     [
+      "Brim",
+      "per part (see plate)"
+     ],
+     [
+      "Orientation",
+      "already correct · import, then press A to arrange"
+     ]
+    ],
+    "parts": [
+     {
+      "code": "02_upper_control_deck",
+      "label": "Control deck",
+      "note": "plain PLA only (no carbon-fibre or metallic) so the GPS patch in the 0.5 mm recessed roof pocket sees the sky"
+     },
+     {
+      "code": "04_lid_front_bezel",
+      "label": "Inner lid bezel",
+      "note": "inner face down"
+     },
+     {
+      "code": "05k_light_diffuser",
+      "label": "Light diffuser",
+      "note": "white/natural glows best · no NeoPixel Jewel? print optional/05l_light_blank instead"
+     },
+     {
+      "code": "05d_rear_led_diffuser",
+      "label": "Rear LED window",
+      "note": "white/natural glows best · 3 mm brim"
+     },
+     {
+      "code": "08b_bumper_pedestals_x4",
+      "label": "4 bumper pedestals",
+      "note": "already 4 objects in the project, each with a 3 mm brim (slicing the STL yourself: right-click → Split → To objects)"
+     }
+    ],
+    "brim": {
+     "05d_rear_led_diffuser": 3,
+     "08b_bumper_pedestals_x4": 3
+    }
+   },
+   {
+    "n": 3,
+    "slug": "hinge_solid",
+    "file": "hardware/print_profiles/plate3_hinge_solid.3mf",
+    "name": "Hinge set (100% solid)",
+    "spool": "Espresso PLA",
+    "hex": "#533528",
+    "txt": "#FFFFFF",
+    "est": "~1h 8m · 14 g",
+    "settings": [
+     [
+      "Print settings preset",
+      "0.20mm STRUCTURAL"
+     ],
+     [
+      "Perimeters",
+      "6"
+     ],
+     [
+      "Infill",
+      "100% · Rectilinear"
+     ],
+     [
+      "Supports",
+      "None"
+     ],
+     [
+      "Brim",
+      "5 mm outer on 07b · 3 mm on 07c"
+     ],
+     [
+      "Orientation",
+      "already correct · 07b stands upright"
+     ]
+    ],
+    "parts": [
+     {
+      "code": "07b_hinge_lid_barrel",
+      "label": "Lid hinge barrel",
+      "note": "stands upright (69.5 mm) · 5 mm outer brim · PLA 6 perimeters 100% solid · built-in stop + epoxy-potting pocket with 4 shear-key grooves"
+     },
+     {
+      "code": "07a_hinge_knuckle_left",
+      "label": "Left base knuckle",
+      "note": "PLA 6 perimeters 100% solid · 4.5 mm saddle tenon + 172° open stop heel (right knuckle: epoxy-potting key socket + outer vent)"
+     },
+     {
+      "code": "07a_hinge_knuckle_right_0deg",
+      "label": "Right base knuckle, 0°",
+      "note": "PLA 6 perimeters 100% solid · 4.5 mm saddle tenon + 172° open stop heel (right knuckle: epoxy-potting key socket + outer vent)"
+     },
+     {
+      "code": "07a_hinge_knuckle_right_90deg",
+      "label": "Right base knuckle, 90°",
+      "note": "PLA 6 perimeters 100% solid · 4.5 mm saddle tenon + 172° open stop heel (right knuckle: epoxy-potting key socket + outer vent)"
+     },
+     {
+      "code": "07c_hinge_ribbon_cap",
+      "label": "Hinge ribbon cap",
+      "note": "3 mm brim"
+     }
+    ],
+    "brim": {
+     "07b_hinge_lid_barrel": 5,
+     "07c_hinge_ribbon_cap": 3
+    }
+   },
+   {
+    "n": 4,
+    "slug": "dpad_and_cradles",
+    "file": "hardware/print_profiles/plate4_dpad_and_cradles.3mf",
+    "name": "D-pad + hidden cradles",
+    "spool": "Charcoal PLA",
+    "hex": "#3A3D42",
+    "txt": "#FFFFFF",
+    "est": "~51m · 10 g",
+    "settings": [
+     [
+      "Print settings preset",
+      "0.20mm STRUCTURAL"
+     ],
+     [
+      "Perimeters",
+      "4"
+     ],
+     [
+      "Infill",
+      "20% · Gyroid"
+     ],
+     [
+      "Supports",
+      "None"
+     ],
+     [
+      "Brim",
+      "per part (see plate)"
+     ],
+     [
+      "Orientation",
+      "already correct · import, then press A to arrange"
+     ]
+    ],
+    "parts": [
+     {
+      "code": "05a_dpad",
+      "label": "Cross D-pad",
+      "note": "skirt side down, engraved arrows up"
+     },
+     {
+      "code": "05i_action_switch_cradle",
+      "label": "action-button switch cradle",
+      "note": "hidden inside the shell · 4 screws"
+     },
+     {
+      "code": "05j_dpad_switch_cradle",
+      "label": "D-pad switch cradle",
+      "note": "LEFT switch sits rotated 90° · hidden · 4 screws"
+     },
+     {
+      "code": "05s_button_shims",
+      "label": "Button height shims",
+      "note": "0.60 & 1.20 mm feel shims · hidden"
+     },
+     {
+      "code": "05p_mic_retainer",
+      "label": "Mic retainer",
+      "note": "flush counterbores for 2× M2.5×4 · hidden · optional (hot glue also holds the mic)"
+     }
+    ],
+    "brim": {}
+   }
+  ],
+  "coupons": [
+   {
+    "code": "00_camera_fit_coupon",
+    "file": "hardware/print_profiles/coupon_camera.3mf",
+    "label": "Camera fit coupon",
+    "est": "~9 min · 2.2 g",
+    "note": "print first: a patch of the real lid + camera ring, test with your Camera Module 3"
+   },
+   {
+    "code": "00_hinge_fit_coupon",
+    "file": "hardware/print_profiles/coupon_hinge.3mf",
+    "label": "Hinge fit coupon",
+    "est": "~23 min · 5.1 g",
+    "note": "pocket tubes, key sockets and a clocking dial: tells you whether to use the 0° or 90° right knuckle"
+   }
+  ],
+  "skip": [
+   {
+    "code": "05h_dpad_6mm_switch_cradle",
+    "why": "6×6 mm mini-switch alternate"
+   },
+   {
+    "code": "05q_action_6mm_switch_cradle",
+    "why": "6×6 mm mini-switch alternate"
+   },
+   {
+    "code": "05b_button_south_cap",
+    "why": "printed cap · the switch kit caps are used instead"
+   },
+   {
+    "code": "05c_button_east_cap",
+    "why": "printed cap · the switch kit caps are used instead"
+   },
+   {
+    "code": "05f_button_north_cap",
+    "why": "printed cap · the switch kit caps are used instead"
+   },
+   {
+    "code": "05g_button_west_cap",
+    "why": "printed cap · the switch kit caps are used instead"
+   },
+   {
+    "code": "05l_light_blank",
+    "why": "only if you skip 05k / the NeoPixel Jewel"
+   },
+   {
+    "code": "08_tpu_bumpers_x4",
+    "why": "TPU alternate to 08b + silicone pads"
+   },
+   {
+    "code": "00_snap_fit_coupon",
+    "why": "optional snap-fit calibration"
+   },
+   {
+    "code": "00_switch_fit_coupon",
+    "why": "optional switch-height calibration"
+   }
+  ],
+  "retired": []
+ }
+}
