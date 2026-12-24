@@ -18,7 +18,7 @@ sounddevice>=0.5.6,<1
 soundfile>=0.14.0,<1
 
 # Handheld UI
-pygame-ce>=2.5,<3                     # LGPL-2.1, used as an unmodified dynamic dependency
+pygame-ce>=2.5.8,<3                     # LGPL-2.1, used as an unmodified dynamic dependency
 
 # Web / API server (server.py)
 fastapi>=0.168.1,<1
