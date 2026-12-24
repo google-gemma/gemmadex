@@ -23,7 +23,7 @@ pygame-ce>=2.5,<3                     # LGPL-2.1, used as an unmodified dynamic 
 # Web / API server (server.py)
 fastapi>=0.168.1,<1
 uvicorn>=0.57.0,<1
-python-multipart>=0.0.9,<1
+python-multipart>=0.0.36,<1
 pydantic>=2.0,<3
 requests>=2.31,<3
 
